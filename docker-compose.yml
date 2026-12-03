@@ -1,0 +1,48 @@
+services:
+  mock_feishu:
+    build:
+      context: ./backend/mock_feishu
+      dockerfile: Dockerfile
+    container_name: ai-ticket-mock-feishu
+    ports:
+      - "9000:9000"
+    environment:
+      - MOCK_TIMEOUT_SECONDS=30
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-ticket-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-sqlite:////app/data/tickets.db}
+      - FEISHU_WEBHOOK_URL=${FEISHU_WEBHOOK_URL:-http://mock_feishu:9000/webhook}
+      - FEISHU_TIMEOUT_SECONDS=${FEISHU_TIMEOUT_SECONDS:-8}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - sqlite_data:/app/data
+    depends_on:
+      - mock_feishu
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai-ticket-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
+    name: ai_ticket_sqlite_data

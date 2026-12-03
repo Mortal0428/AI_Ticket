@@ -1,0 +1,85 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Mock Feishu (9000)",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "9000", "--reload"],
+      "options": {
+        "cwd": "${workspaceFolder}/backend/mock_feishu"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "FastAPI Backend (8000)",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000", "--reload"],
+      "options": {
+        "cwd": "${workspaceFolder}/backend",
+        "env": {
+          "FEISHU_WEBHOOK_URL": "http://127.0.0.1:9000/webhook",
+          "OLLAMA_BASE_URL": "http://127.0.0.1:11434/v1",
+          "DATABASE_URL": "sqlite:///./data/tickets.db"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Vue Frontend Dev (5173)",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "启动开发全栈服务 (热更新三终端)",
+      "dependsOn": [
+        "Mock Feishu (9000)",
+        "FastAPI Backend (8000)",
+        "Vue Frontend Dev (5173)"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "一键启动本地预览全栈 (3000/8000/9000)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/start_local.ps1"],
+      "problemMatcher": []
+    },
+    {
+      "label": "一键停止本地服务",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/stop_local.ps1"],
+      "problemMatcher": []
+    },
+    {
+      "label": "运行后端自动化测试 (pytest)",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "pytest", "-v", "tests/backend/test_ticket_system.py"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "运行 Harness 静态护栏扫描",
+      "type": "shell",
+      "command": "node",
+      "args": ["tests/harness/core/runner.js"],
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

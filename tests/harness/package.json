@@ -1,0 +1,10 @@
+{
+  "name": "ai-ticket-harness",
+  "version": "1.0.0",
+  "description": "Harness quality guardrails and E2E verification runner for AI Ticket System",
+  "main": "core/runner.js",
+  "scripts": {
+    "guardrails": "node core/guardrails.js",
+    "test": "node core/runner.js"
+  }
+}

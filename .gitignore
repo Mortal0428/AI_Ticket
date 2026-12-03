@@ -1,0 +1,34 @@
+# 环境变量与敏感凭据
+.env
+.env.*
+!.env.example
+
+# 数据库与持久化文件
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+data/
+backend/data/
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node 与前端构建产物
+node_modules/
+frontend/node_modules/
+frontend/dist/
+tests/harness/node_modules/
+
+# 浏览器自动化缓存与日志
+.automation_profile/
+.runtime_logs/
+*.log
+
+# 本地私有代理协议文件（不提交至远端仓库）
+GEMINI.md

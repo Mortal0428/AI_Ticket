@@ -1,0 +1,288 @@
+/* ==========================================================================
+   AI Ticket Design Tokens - Apple HIG 中性层级 + Mobile Native + Emil 动效
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  --bg-canvas: #f5f5f7;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f0f2f6;
+  --bg-surface-glass: rgba(255, 255, 255, 0.78);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --text-primary: #1d1d1f;
+  --text-secondary: #48484a;
+  --text-muted: #6e6e73;
+  --text-inverse: #ffffff;
+
+  --accent-primary: #0071e3;
+  --accent-primary-hover: #0077ed;
+  --accent-soft: rgba(0, 113, 227, 0.1);
+
+  --status-success: #1b8a3f;
+  --status-success-soft: rgba(27, 138, 63, 0.11);
+  --status-warning: #b45309;
+  --status-warning-soft: rgba(180, 83, 9, 0.12);
+  --status-danger: #d92d20;
+  --status-danger-soft: rgba(217, 45, 32, 0.11);
+  --status-neutral: #52525b;
+  --status-neutral-soft: rgba(82, 82, 91, 0.1);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
+  --shadow-toast: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #000000;
+  --bg-surface: #1c1c1e;
+  --bg-surface-muted: #2c2c2e;
+  --bg-surface-glass: rgba(28, 28, 30, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text-primary: #f5f5f7;
+  --text-secondary: #d1d1d6;
+  --text-muted: #98989d;
+  --text-inverse: #000000;
+
+  --accent-primary: #0a84ff;
+  --accent-primary-hover: #409cff;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+
+  --status-success: #30d158;
+  --status-success-soft: rgba(48, 209, 88, 0.16);
+  --status-warning: #ffd60a;
+  --status-warning-soft: rgba(255, 214, 10, 0.16);
+  --status-danger: #ff453a;
+  --status-danger-soft: rgba(255, 69, 58, 0.16);
+  --status-neutral: #aeaeb2;
+  --status-neutral-soft: rgba(174, 174, 178, 0.15);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.36);
+  --shadow-toast: 0 12px 34px rgba(0, 0, 0, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+@media (pointer: coarse) {
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+}
+
+button,
+a,
+[role='button'],
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 150ms var(--ease-out), opacity 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    background-color: var(--bg-surface-muted);
+  }
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-primary-hover);
+    border-color: transparent;
+  }
+}
+
+.btn-danger {
+  background-color: var(--status-danger-soft);
+  border-color: transparent;
+  color: var(--status-danger);
+}
+
+.field-input,
+.field-select,
+.field-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+@media (pointer: coarse) {
+  .field-input,
+  .field-select,
+  .field-textarea {
+    font-size: 16px;
+  }
+  .btn {
+    min-height: 44px;
+  }
+}
+
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field-textarea {
+  resize: vertical;
+  min-height: 104px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.badge-high,
+.badge-failed {
+  background-color: var(--status-danger-soft);
+  color: var(--status-danger);
+}
+
+.badge-medium,
+.badge-unknown,
+.badge-pending {
+  background-color: var(--status-warning-soft);
+  color: var(--status-warning);
+}
+
+.badge-low,
+.badge-success,
+.badge-resolved {
+  background-color: var(--status-success-soft);
+  color: var(--status-success);
+}
+
+.badge-neutral {
+  background-color: var(--status-neutral-soft);
+  color: var(--status-neutral);
+}
+
+.badge-accent {
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.panel-enter {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+
+@starting-style {
+  .panel-enter {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.spin-icon {
+  animation: spinRotate 0.85s linear infinite;
+}
+
+@keyframes spinRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .panel-enter,
+  .toast-item,
+  .spin-icon {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

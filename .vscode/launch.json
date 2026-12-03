@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "调试 FastAPI 后端 (8000)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--host", "127.0.0.1", "--port", "8000", "--reload"],
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "FEISHU_WEBHOOK_URL": "http://127.0.0.1:9000/webhook",
+        "OLLAMA_BASE_URL": "http://127.0.0.1:11434/v1",
+        "DATABASE_URL": "sqlite:///./data/tickets.db"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "调试 Mock Feishu 服务 (9000)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--host", "127.0.0.1", "--port", "9000", "--reload"],
+      "cwd": "${workspaceFolder}/backend/mock_feishu",
+      "justMyCode": true
+    }
+  ]
+}
