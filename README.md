@@ -9,7 +9,7 @@
 
 ## 一、快速启动步骤（Docker / 本地脚本 / VS Code）
 
-### 方式 A：Docker Compose 一键启动（考官验收标准方式）
+### 方式 A：Docker Compose 一键启动（推荐）
 
 #### 1. 配置环境变量
 复制模板并在本地生成 `.env`（**密钥仅保存在本地环境变量中，严禁硬编码或提交至代码仓库**）：
@@ -110,9 +110,9 @@ docker compose up -d
 
 ---
 
-## 四、端到端验收与 5 分钟演示操作步骤（按序执行）
+## 四、核心功能验证与演示流程
 
-> 以下步骤与项目考官验收清单完全一致，可直接作为录制演示视频的标准脚本（演示前建议在管理端控制台确保“启用云端失败时自动切本地 Ollama 兜底”处于关闭状态，或点击“重置回纯净验收基线”）。
+> 以下步骤覆盖全部核心业务流程与异常容错场景（执行前建议在管理端控制台确保“启用云端失败时自动切本地 Ollama 兜底”处于关闭状态，或点击“重置回纯净验收基线”）。
 
 ### 场景 1：普通产品咨询（低优先级 / 客服组 / 不发通知）
 1. 打开用户端 `http://localhost:3000/`，填写姓名、邮箱，订单号留空，问题描述填写：`批量采购有优惠吗？`，点击 **提交工单**（界面展示提交中脱敏 4 步进度条，完成后生成唯一工单编号）。
@@ -227,11 +227,11 @@ node tests/harness/core/runner.js
 ```
 - **实测结果**：`PASSED`（规范契约 `7` 份、扫描 `64` 个文件、`7` 张 ORM 表与 `67` 个字段 100% 中文 `comment` 校验通过、0 违规）。
 
-### 4. 真实浏览器端到端对抗脚本与截图验证
+### 4. 真实浏览器全流程自动化脚本与截图验证
 ```powershell
-ego-browser nodejs -e "await import('file:///e:/个人项目作品/2026_12_03题/AI Ticket 智能工单系统/tests/e2e/ego_adversarial.mjs')"
-ego-browser nodejs -e "await import('file:///e:/个人项目作品/2026_12_03题/AI Ticket 智能工单系统/tests/e2e/ego_scroll_ollama_guide.mjs')"
-ego-browser nodejs -e "await import('file:///e:/个人项目作品/2026_12_03题/AI Ticket 智能工单系统/tests/e2e/ego_workflow_checklist.mjs')"
+ego-browser nodejs -e "await import('file:///<项目绝对路径>/tests/e2e/ego_adversarial.mjs')"
+ego-browser nodejs -e "await import('file:///<项目绝对路径>/tests/e2e/ego_scroll_ollama_guide.mjs')"
+ego-browser nodejs -e "await import('file:///<项目绝对路径>/tests/e2e/ego_workflow_checklist.mjs')"
 node tests/e2e/playwright_fallback.js
 ```
 - **实测结果**：全部通过，浏览器 0 Console Error / 0 PageError，移动端 `390px` 零水平溢出，用户端 DOM 零内部词泄露。
@@ -249,4 +249,4 @@ node tests/e2e/playwright_fallback.js
   5. **容器化构建优化**：定位到 `node:20-alpine` 默认 `npm 10.8.2` 在并发下载解包阶段易卡死，将 [frontend/Dockerfile](frontend/Dockerfile) 切换为镜像内置 `yarn` + `npmmirror` 源并补充前后端 `.dockerignore`，避免 Windows 本地 `node_modules` 与本地 SQLite 文件污染镜像。
   6. **交互细节打磨**：修复桌面端 `html, body { overflow-x: hidden }` 导致的滚轮失灵（改为 `overflow-x: clip`）、增加基于滚动历史均值的阶段进度条、动态探测宿主机 Ollama 模型以及面向管理端的 6 步全流程 TodoList。
 - **实际投入时间**：约 5.5 小时（含全栈实现、UX 打磨、Docker 全流程联调与自动化验证）。
-- **未完成项**：无。Docker Compose 三容器一键构建部署、`down/up` 持久化及全部 5 项考官验收场景均已实机验证通过。
+- **未完成项**：无。Docker Compose 三容器一键构建部署、`down/up` 持久化及全部 5 项核心业务场景均已实机验证通过。
